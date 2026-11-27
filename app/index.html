@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataNusa — Statistik Indonesia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">DataNusa</a>
+    <span class="tagline">Angka resmi Indonesia, satu tempat.</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">Beranda</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="penduduk.html">Penduduk</a>
+    <a href="kesehatan.html">Kesehatan</a>
+    <a href="pendidikan.html">Pendidikan</a>
+    <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Statistik Indonesia — angka resmi, satu tempat.</h1>
+    <p class="lede">DataNusa merangkum angka resmi Indonesia dari BPS dan World Bank: ekonomi, penduduk, kesehatan, pendidikan, dan ketenagakerjaan — lengkap dengan sumber dan tahunnya. Semua seri mencakup 2020–2024; pilih tahun di bawah untuk melihat angka tahun itu.</p>
+  </section>
+
+  <div class="toolbar">
+    <label for="year-select">Pilih tahun:</label>
+    <select id="year-select">
+      <option value="2020">2020</option>
+      <option value="2021">2021</option>
+      <option value="2022">2022</option>
+      <option value="2023">2023</option>
+      <option value="2024" selected>2024</option>
+    </select>
+    <span id="year-focus">Tahun fokus: 2024</span>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="num"><span data-series="population" data-decimals="1" data-suffix=" juta jiwa">281,6 juta jiwa</span></div>
+      <div class="lbl">Penduduk</div>
+      <div class="src">BPS, estimasi tengah tahun</div>
+    </div>
+    <div class="card">
+      <div class="num">Rp<span data-series="gdpRp" data-decimals="0" data-suffix=" triliun">22.139 triliun</span></div>
+      <div class="lbl">Produk Domestik Bruto (PDB)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num"><span data-series="gdpGrowth" data-decimals="2" data-suffix="%">5,03%</span></div>
+      <div class="lbl">Pertumbuhan PDB (yoy)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num"><span data-series="inflation" data-decimals="2" data-suffix="%">1,57%</span></div>
+      <div class="lbl">Inflasi Desember (yoy)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num"><span data-series="unemployment" data-decimals="2" data-suffix="%">4,91%</span></div>
+      <div class="lbl">Pengangguran terbuka (Agustus)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num"><span data-series="lifeExpectancy" data-decimals="1" data-suffix=" tahun">74,1 tahun</span></div>
+      <div class="lbl">Harapan hidup saat lahir</div>
+      <div class="src">BPS / World Bank</div>
+    </div>
+  </section>
+
+  <section class="chart-box">
+    <h2>Pertumbuhan PDB 2020–2024</h2>
+    <canvas id="home-gdp-chart"></canvas>
+    <p class="chart-note">Pertumbuhan PDB (% yoy). Sumber: BPS. Tahun 2020 minus karena pandemi COVID-19.</p>
+  </section>
+
+  <h2>Sorotan 2024</h2>
+  <section class="cards">
+    <div class="card">
+      <div class="num">4,91%</div>
+      <div class="lbl">Pengangguran terendah dalam 5 tahun — turun dari 7,07% pada 2020.</div>
+      <div class="src">BPS, Agustus 2024</div>
+    </div>
+    <div class="card">
+      <div class="num">US$31,04 M</div>
+      <div class="lbl">Surplus dagang 2024 — ekspor US$264,70 miliar, impor US$233,66 miliar.</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">75,02</div>
+      <div class="lbl">Indeks Pembangunan Manusia (IPM) naik dari 74,39 (2023) dan 73,37 (2022).</div>
+      <div class="src">BPS</div>
+    </div>
+  </section>
+
+  <h2>Jelajahi seksi</h2>
+  <section class="section-links">
+    <a href="ekonomi.html"><strong>Ekonomi</strong>Pertumbuhan, inflasi, perdagangan, dan konverter mata uang.</a>
+    <a href="penduduk.html"><strong>Penduduk</strong>Jumlah penduduk, piramida umur, dan provinsi terpadat.</a>
+    <a href="kesehatan.html"><strong>Kesehatan</strong>Harapan hidup dan kematian bayi serta balita.</a>
+    <a href="pendidikan.html"><strong>Pendidikan</strong>Lama sekolah, melek huruf, dan partisipasi.</a>
+    <a href="ketenagakerjaan.html"><strong>Ketenagakerjaan</strong>Pengangguran, kemiskinan, dan angkatan kerja.</a>
+  </section>
+
+  <footer class="site">
+    <p><strong>Sumber data:</strong> Badan Pusat Statistik (BPS), Bank Indonesia, dan World Bank. Angka pada halaman ini dari publikasi resmi; tahun dan sumber dicantumkan pada tiap kartu dan grafik. Data per 2024, BPS.</p>
+    <p>DataNusa adalah portal independen. Data berasal dari publikasi resmi BPS dan World Bank. Bukan situs resmi BPS.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

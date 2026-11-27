@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekonomi — DataNusa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">DataNusa</a>
+    <span class="tagline">Angka resmi Indonesia, satu tempat.</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">Beranda</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="penduduk.html">Penduduk</a>
+    <a href="kesehatan.html">Kesehatan</a>
+    <a href="pendidikan.html">Pendidikan</a>
+    <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Ekonomi</h1>
+    <p class="lede">Perekonomian Indonesia tumbuh 5,03% pada 2024 dengan inflasi yang terjaga di 1,57% — kombinasi pertumbuhan stabil dan harga yang terkendali.</p>
+  </section>
+
+  <section class="chart-box">
+    <h2 id="econ-chart-title">Pertumbuhan PDB (% yoy) 2020-2024</h2>
+    <div class="switcher">
+      <button type="button" data-econ-switch="gdpGrowth" class="active">Pertumbuhan PDB</button>
+      <button type="button" data-econ-switch="inflation">Inflasi</button>
+      <button type="button" data-econ-switch="unemployment">Pengangguran</button>
+    </div>
+    <canvas id="econ-main-chart"></canvas>
+    <p class="chart-note">Pilih tombol di atas untuk mengganti seri. Sumber: BPS.</p>
+  </section>
+
+  <section class="chart-box">
+    <h2>PDB menurut lapangan usaha 2024 (% PDB)</h2>
+    <canvas id="sector-chart"></canvas>
+    <p class="chart-note">Sumber: BPS (perkiraan). Industri pengolahan tetap penyumbang terbesar.</p>
+  </section>
+
+  <h2>Perdagangan &amp; moneter 2024</h2>
+  <section class="cards">
+    <div class="card">
+      <div class="num">US$264,70 M</div>
+      <div class="lbl">Ekspor 2024 (2023: US$258,82 miliar)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">US$233,66 M</div>
+      <div class="lbl">Impor 2024 (2023: US$221,89 miliar)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">US$31,04 M</div>
+      <div class="lbl">Surplus dagang 2024</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">US$155,7 M</div>
+      <div class="lbl">Cadangan devisa akhir 2024</div>
+      <div class="src">Bank Indonesia</div>
+    </div>
+    <div class="card">
+      <div class="num">6,00%</div>
+      <div class="lbl">BI-Rate akhir 2024</div>
+      <div class="src">Bank Indonesia</div>
+    </div>
+    <div class="card">
+      <div class="num">US$4.960</div>
+      <div class="lbl">PDB per kapita 2024</div>
+      <div class="src">BPS / World Bank (angka bulat)</div>
+    </div>
+  </section>
+
+  <section class="chart-box">
+    <h2>Konverter mata uang</h2>
+    <p>Hitung nilai tukar dengan kurs rata-rata 2024: <strong>Rp15.850 per US$</strong>.</p>
+    <div class="fx-buttons">
+      <button type="button" data-fx-dir="toUsd" class="active">Rp → US$</button>
+      <button type="button" data-fx-dir="toIdr">US$ → Rp</button>
+    </div>
+    <form id="fx-form" class="fx-box">
+      <input id="fx-amount" type="text" inputmode="decimal" placeholder="Masukkan angka, mis. 15850000" autocomplete="off">
+      <button type="submit">Hitung</button>
+    </form>
+    <p class="fx-result" id="fx-result"></p>
+  </section>
+
+  <footer class="site">
+    <p><strong>Sumber data:</strong> Badan Pusat Statistik (BPS) dan Bank Indonesia. Angka pada halaman ini dari publikasi resmi; tahun dan sumber dicantumkan pada tiap kartu dan grafik. Data per 2024, BPS.</p>
+    <p>DataNusa adalah portal independen. Data berasal dari publikasi resmi BPS dan World Bank. Bukan situs resmi BPS.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

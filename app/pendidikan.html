@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendidikan — DataNusa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">DataNusa</a>
+    <span class="tagline">Angka resmi Indonesia, satu tempat.</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">Beranda</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="penduduk.html">Penduduk</a>
+    <a href="kesehatan.html">Kesehatan</a>
+    <a href="pendidikan.html">Pendidikan</a>
+    <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Pendidikan</h1>
+    <p class="lede">Rata-rata lama sekolah orang Indonesia mencapai 9,02 tahun pada 2024, dan hampir semua penduduk usia 15 tahun ke atas kini bisa membaca dan menulis.</p>
+  </section>
+
+  <div class="toolbar">
+    <label for="year-select">Pilih tahun:</label>
+    <select id="year-select">
+      <option value="2020">2020</option>
+      <option value="2021">2021</option>
+      <option value="2022">2022</option>
+      <option value="2023">2023</option>
+      <option value="2024" selected>2024</option>
+    </select>
+    <span id="year-focus">Tahun fokus: 2024</span>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="num"><span data-series="schooling" data-decimals="2" data-suffix=" tahun">9,02 tahun</span></div>
+      <div class="lbl">Rata-rata lama sekolah</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">~13,2 tahun</div>
+      <div class="lbl">Harapan lama sekolah 2024</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">~96,1%</div>
+      <div class="lbl">Angka melek huruf usia 15+ (2024)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">75,02</div>
+      <div class="lbl">IPM 2024 (2023: 74,39; 2022: 73,37)</div>
+      <div class="src">BPS</div>
+    </div>
+  </section>
+
+  <section class="chart-box">
+    <h2>Rata-rata lama sekolah 2020–2024 (tahun)</h2>
+    <canvas id="school-chart"></canvas>
+    <p class="chart-note">Sumber: BPS. Pendidikan adalah salah satu komponen Indeks Pembangunan Manusia.</p>
+  </section>
+
+  <footer class="site">
+    <p><strong>Sumber data:</strong> Badan Pusat Statistik (BPS). Angka pada halaman ini dari publikasi resmi; tahun dan sumber dicantumkan pada tiap kartu dan grafik. Data per 2024, BPS.</p>
+    <p>DataNusa adalah portal independen. Data berasal dari publikasi resmi BPS dan World Bank. Bukan situs resmi BPS.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

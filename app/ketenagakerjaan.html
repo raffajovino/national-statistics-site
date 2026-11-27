@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ketenagakerjaan — DataNusa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">DataNusa</a>
+    <span class="tagline">Angka resmi Indonesia, satu tempat.</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">Beranda</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="penduduk.html">Penduduk</a>
+    <a href="kesehatan.html">Kesehatan</a>
+    <a href="pendidikan.html">Pendidikan</a>
+    <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Ketenagakerjaan</h1>
+    <p class="lede">Pengangguran terbuka turun ke 4,91% pada Agustus 2024 — level terendah dalam lima tahun — dan kemiskinan turun ke 8,57%.</p>
+  </section>
+
+  <div class="toolbar">
+    <label for="year-select">Pilih tahun:</label>
+    <select id="year-select">
+      <option value="2020">2020</option>
+      <option value="2021">2021</option>
+      <option value="2022">2022</option>
+      <option value="2023">2023</option>
+      <option value="2024" selected>2024</option>
+    </select>
+    <span id="year-focus">Tahun fokus: 2024</span>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="num"><span data-series="unemployment" data-decimals="2" data-suffix="%">4,91%</span></div>
+      <div class="lbl">Pengangguran terbuka (Agustus)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num"><span data-series="poverty" data-decimals="2" data-suffix="%">8,57%</span></div>
+      <div class="lbl">Tingkat kemiskinan (September 2024)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">152,11 juta</div>
+      <div class="lbl">Angkatan kerja (Agustus 2024)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">0,379</div>
+      <div class="lbl">Rasio Gini (September 2024)</div>
+      <div class="src">BPS</div>
+    </div>
+    <div class="card">
+      <div class="num">Rp5.067.381</div>
+      <div class="lbl">UMP tertinggi 2024: DKI Jakarta (per bulan)</div>
+      <div class="src">Pemprov DKI</div>
+    </div>
+  </section>
+
+  <section class="chart-box">
+    <h2 id="work-chart-title">Pengangguran terbuka, Agustus (%) 2020-2024</h2>
+    <div class="switcher">
+      <button type="button" data-work-switch="unemployment" class="active">Pengangguran</button>
+      <button type="button" data-work-switch="poverty">Kemiskinan</button>
+    </div>
+    <canvas id="work-main-chart"></canvas>
+    <p class="chart-note">Pilih tombol di atas untuk mengganti seri. Sumber: BPS (kemiskinan 2020–2023 = Maret; 2024 = September).</p>
+  </section>
+
+  <footer class="site">
+    <p><strong>Sumber data:</strong> Badan Pusat Statistik (BPS) dan Pemprov DKI Jakarta. Angka pada halaman ini dari publikasi resmi; tahun dan sumber dicantumkan pada tiap kartu dan grafik. Data per 2024, BPS.</p>
+    <p>DataNusa adalah portal independen. Data berasal dari publikasi resmi BPS dan World Bank. Bukan situs resmi BPS.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+/* DataNusa — Statistik Indonesia. Satu stylesheet untuk semua halaman. */
+:root {
+  --navy: #0F2A4A;
+  --teal: #0E7C5B;
+  --paper: #FAF7F2;
+  --ink: #1A1A1A;
+  --line: #D8D2C4;
+  --muted: #6B6558;
+  --red: #B3402E;
+  --card: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); margin: 0 0 10px; }
+h1 { font-size: 32px; }
+h2 { font-size: 24px; margin-top: 28px; }
+h3 { font-size: 19px; }
+p { margin: 0 0 12px; }
+a { color: var(--teal); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* Header + nav */
+header.site {
+  background: var(--navy);
+  color: #fff;
+}
+header.site .bar {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 20px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.logo { font-family: Georgia, serif; font-size: 26px; font-weight: bold; color: #fff; text-decoration: none; }
+.tagline { color: #BFD3E6; font-size: 14px; }
+nav.nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 20px 14px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+nav.nav a {
+  color: #DCE7F2;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+nav.nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+nav.nav a.active {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Hero */
+.hero { padding: 28px 0 6px; }
+.hero p.lede { font-size: 18px; color: var(--muted); max-width: 720px; }
+
+/* Toolbar (year selector) */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0 4px;
+}
+.toolbar label { font-weight: 600; }
+.toolbar select, .toolbar input[type="text"], .toolbar input[type="number"] {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+#year-focus { font-weight: 600; color: var(--navy); }
+
+/* Kartu statistik */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.card .num {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--navy);
+  line-height: 1.15;
+}
+.card .num.negative { color: var(--red); }
+.card .lbl { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.card .src { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+/* Chart */
+.chart-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.chart-box canvas { width: 100%; height: 300px; display: block; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* Tombol switcher */
+.switcher { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.switcher button, .fx-buttons button {
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid var(--teal);
+  background: #fff;
+  color: var(--teal);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.switcher button:hover, .fx-buttons button:hover { background: #E7F3EE; }
+.switcher button.active, .fx-buttons button.active {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Tabel */
+table { width: 100%; border-collapse: collapse; background: #fff; margin: 10px 0; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--navy); color: #fff; font-weight: 600; }
+th[data-sort]:hover { background: #16395F; }
+td.num, th.num { text-align: right; }
+.table-scroll { overflow-x: auto; }
+.empty-row td { text-align: center; color: var(--muted); font-style: italic; }
+
+/* Konverter */
+.fx-box { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.fx-box input { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; min-width: 220px; }
+.fx-box button[type="submit"] {
+  font: inherit; padding: 9px 18px; background: var(--teal); color: #fff;
+  border: 0; border-radius: 6px; cursor: pointer; font-weight: 600;
+}
+.fx-result { font-weight: 600; color: var(--navy); min-height: 24px; }
+.fx-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Daftar link seksi */
+.section-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
+.section-links a {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.section-links a strong { color: var(--navy); font-family: Georgia, serif; font-size: 18px; display: block; }
+.section-links a:hover { border-color: var(--teal); }
+
+/* Footer */
+footer.site {
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+  padding-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+footer.site p { margin-bottom: 6px; }
+
+@media (max-width: 720px) {
+  h1 { font-size: 26px; }
+  .cards { grid-template-columns: 1fr; }
+  .section-links { grid-template-columns: 1fr; }
+  nav.nav { flex-wrap: nowrap; overflow-x: auto; }
+  nav.nav a { white-space: nowrap; }
+  .chart-box canvas { height: 260px; }
+  .toolbar { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penduduk — DataNusa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">DataNusa</a>
+    <span class="tagline">Angka resmi Indonesia, satu tempat.</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">Beranda</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="penduduk.html">Penduduk</a>
+    <a href="kesehatan.html">Kesehatan</a>
+    <a href="pendidikan.html">Pendidikan</a>
+    <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Penduduk</h1>
+    <p class="lede">Indonesia berpenduduk 281,6 juta jiwa pada 2024 — negara terpadat keempat di dunia — dengan struktur umur yang masih didominasi usia produktif.</p>
+  </section>
+
+  <section class="chart-box">
+    <h2>Jumlah penduduk 2000–2024 (juta jiwa)</h2>
+    <canvas id="pop-chart"></canvas>
+    <p class="chart-note">Sumber: BPS (2000 dan 2010 = Sensus Penduduk; 2020 = Sensus; 2023–2024 = estimasi tengah tahun).</p>
+  </section>
+
+  <section class="chart-box">
+    <h2>Piramida umur 2024 (% penduduk)</h2>
+    <svg id="age-pyramid" width="640" height="400" aria-label="Piramida umur Indonesia 2024"></svg>
+    <p class="chart-note">Perkiraan, World Bank 2024. Kelompok 0–14 tahun ~25%, 15–64 tahun ~68%, 65+ tahun ~7%.</p>
+  </section>
+
+  <h2>10 provinsi terpadat 2024</h2>
+  <div class="toolbar">
+    <label for="province-filter">Cari provinsi…</label>
+    <input id="province-filter" type="text" placeholder="mis. Jawa" autocomplete="off">
+  </div>
+  <div class="table-scroll">
+    <table id="province-table">
+      <thead>
+        <tr>
+          <th data-sort="name">Provinsi<span class="arrow"></span></th>
+          <th data-sort="value" class="num">Penduduk (juta)<span class="arrow"></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-name="jawa barat" data-value="48.0"><td>Jawa Barat</td><td class="num">48,0</td></tr>
+        <tr data-name="jawa timur" data-value="41.4"><td>Jawa Timur</td><td class="num">41,4</td></tr>
+        <tr data-name="jawa tengah" data-value="37.9"><td>Jawa Tengah</td><td class="num">37,9</td></tr>
+        <tr data-name="sumatera utara" data-value="15.5"><td>Sumatera Utara</td><td class="num">15,5</td></tr>
+        <tr data-name="banten" data-value="12.3"><td>Banten</td><td class="num">12,3</td></tr>
+        <tr data-name="dki jakarta" data-value="10.6"><td>DKI Jakarta</td><td class="num">10,6</td></tr>
+        <tr data-name="sulawesi selatan" data-value="9.4"><td>Sulawesi Selatan</td><td class="num">9,4</td></tr>
+        <tr data-name="lampung" data-value="9.3"><td>Lampung</td><td class="num">9,3</td></tr>
+        <tr data-name="sumatera selatan" data-value="8.9"><td>Sumatera Selatan</td><td class="num">8,9</td></tr>
+        <tr data-name="riau" data-value="6.9"><td>Riau</td><td class="num">6,9</td></tr>
+      </tbody>
+    </table>
+    <p id="province-empty" class="empty-row" style="display:none">Tidak ada provinsi yang cocok.</p>
+  </div>
+  <p class="chart-note">Klik judul kolom untuk mengurutkan. Sumber: BPS, estimasi tengah tahun 2024.</p>
+
+  <section class="cards">
+    <div class="card">
+      <div class="num">58%</div>
+      <div class="lbl">Penduduk perkotaan 2024</div>
+      <div class="src">World Bank</div>
+    </div>
+    <div class="card">
+      <div class="num">~30 tahun</div>
+      <div class="lbl">Usia median 2024</div>
+      <div class="src">BPS / World Bank</div>
+    </div>
+    <div class="card">
+      <div class="num">68%</div>
+      <div class="lbl">Penduduk usia produktif (15–64 tahun) 2024</div>
+      <div class="src">World Bank</div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <p><strong>Sumber data:</strong> Badan Pusat Statistik (BPS) dan World Bank. Angka pada halaman ini dari publikasi resmi; tahun dan sumber dicantumkan pada tiap kartu dan grafik. Data per 2024, BPS.</p>
+    <p>DataNusa adalah portal independen. Data berasal dari publikasi resmi BPS dan World Bank. Bukan situs resmi BPS.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesehatan — DataNusa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">DataNusa</a>
+    <span class="tagline">Angka resmi Indonesia, satu tempat.</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">Beranda</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="penduduk.html">Penduduk</a>
+    <a href="kesehatan.html">Kesehatan</a>
+    <a href="pendidikan.html">Pendidikan</a>
+    <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Kesehatan</h1>
+    <p class="lede">Harapan hidup orang Indonesia mencapai 74,1 tahun pada 2024 — naik dari 71,8 tahun pada 2020 — sementara kematian bayi terus menurun.</p>
+  </section>
+
+  <div class="toolbar">
+    <label for="year-select">Pilih tahun:</label>
+    <select id="year-select">
+      <option value="2020">2020</option>
+      <option value="2021">2021</option>
+      <option value="2022">2022</option>
+      <option value="2023">2023</option>
+      <option value="2024" selected>2024</option>
+    </select>
+    <span id="year-focus">Tahun fokus: 2024</span>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="num"><span data-series="lifeExpectancy" data-decimals="1" data-suffix=" tahun">74,1 tahun</span></div>
+      <div class="lbl">Harapan hidup saat lahir</div>
+      <div class="src">BPS / World Bank</div>
+    </div>
+    <div class="card">
+      <div class="num">~16</div>
+      <div class="lbl">Kematian bayi per 1.000 kelahiran hidup (2023)</div>
+      <div class="src">World Bank</div>
+    </div>
+    <div class="card">
+      <div class="num">~20</div>
+      <div class="lbl">Kematian balita per 1.000 kelahiran hidup (2023)</div>
+      <div class="src">World Bank</div>
+    </div>
+    <div class="card">
+      <div class="num">~1,2</div>
+      <div class="lbl">Rasio tempat tidur RS per 1.000 penduduk (2023, perkiraan)</div>
+      <div class="src">Kemenkes</div>
+    </div>
+  </section>
+
+  <section class="chart-box">
+    <h2>Harapan hidup 2020–2024 (tahun)</h2>
+    <canvas id="life-chart"></canvas>
+    <p class="chart-note">Sumber: BPS / World Bank. Kenaikan 2023 mencerminkan pemulihan pasca-pandemi.</p>
+  </section>
+
+  <footer class="site">
+    <p><strong>Sumber data:</strong> Badan Pusat Statistik (BPS), World Bank, dan Kementerian Kesehatan. Angka pada halaman ini dari publikasi resmi; tahun dan sumber dicantumkan pada tiap kartu dan grafik. Data per 2024, BPS.</p>
+    <p>DataNusa adalah portal independen. Data berasal dari publikasi resmi BPS dan World Bank. Bukan situs resmi BPS.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
